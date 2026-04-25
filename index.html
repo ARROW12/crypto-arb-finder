@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Indian Crypto Arbitrage Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .profit-pos { color: #10b981; } /* Green */
+        .profit-neg { color: #ef4444; } /* Red */
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        
+        <header class="flex items-center justify-between pb-8 border-b border-gray-800 mb-10">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight">🇮🇳 <span class="text-blue-500">Arbi</span>Track India</h1>
+                <p class="text-gray-400 mt-2">Zero-Cost Crypto Arbitrage Finder & Complete Educational Guide for 2026</p>
+            </div>
+            <div class="text-right">
+                <div class="bg-blue-900/50 text-blue-300 px-4 py-2 rounded-full text-sm font-medium">USD/INR rate: ₹87.50 (Est.)</div>
+                <div class="text-xs text-gray-500 mt-1">Live data every 10s</div>
+            </div>
+        </header>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                Live Market Scanner
+            </h2>
+            <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 shadow-xl overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="text-gray-400 text-sm border-b border-gray-800">
+                        <tr>
+                            <th class="p-4">Crypto Asset</th>
+                            <th class="p-4">Buy: Global (Binance)</th>
+                            <th class="p-4">Sell: India (Estimated)</th>
+                            <th class="p-4">Gross Spread</th>
+                            <th class="p-4 text-emerald-400 font-semibold">Net Profit (Post-Tax)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticker-body" class="divide-y divide-gray-800">
+                        <tr><td colspan="5" class="p-10 text-center text-gray-500">Initializing market feeds...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-3 text-xs text-gray-600">Note: Browser CORS restrictions prevent fetching direct Indian exchange prices. The "Sell" price is calculated as Global Price + Average India Premium (3.5%). Net Profit accounts for 30% tax on gains, 1% TDS, and average fees.</p>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            
+            <div class="lg:col-span-2 bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl">
+                <h2 class="text-2xl font-bold mb-8 text-blue-400">Step-by-Step Profit Guide</h2>
+                
+                <div class="space-y-6 relative before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-gray-800">
+                    
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 bg-blue-500 text-gray-950 w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                        <h3 class="font-semibold text-lg">Platform Setup & Verification (KYC)</h3>
+                        <p class="text-gray-400 text-sm mt-1">Register on a global exchange (Binance) and a compliant Indian exchange (e.g., CoinDCX, ZebPay). Complete full KYC on both. This is non-negotiable for bank withdrawals.</p>
+                    </div>
+
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 bg-blue-500 text-gray-950 w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                        <h3 class="font-semibold text-lg">Onboarding Capital (Cheapest Way)</h3>
+                        <p class="text-gray-400 text-sm mt-1">Use Binance P2P (INR to USDT) to buy your initial trading capital. P2P has 0 fees, but you often pay a slight premium (₹1-2 higher than interbank rate) for USDT.</p>
+                    </div>
+
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 bg-blue-500 text-gray-950 w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                        <h3 class="font-semibold text-lg">Execution (Buy Global & Transfer)</h3>
+                        <p class="text-gray-400 text-sm mt-1">When ArbiTrack shows an opportunity, use your USDT on Binance to buy the asset (e.g., SOL). immediately transfer it to your Indian exchange.</p>
+                        <span class="inline-block mt-2 bg-yellow-900/50 text-yellow-300 text-xs px-2 py-1 rounded">CRITICAL: Use cheap networks like Solana, Tron (TRC20), or Polygon. Avoid Ethereum (ERC20).</span>
+                    </div>
+
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 bg-blue-500 text-gray-950 w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                        <h3 class="font-semibold text-lg">Realizing INR & Bank Withdrawal</h3>
+                        <p class="text-gray-400 text-sm mt-1">Sell the asset on the Indian exchange spot market for INR. The exchange will automatically deduct 1% TDS. Initiate an IMPS/NEFT withdrawal to your linked bank account (typically ₹10 fee).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl">
+                <h2 class="text-2xl font-bold mb-8 text-red-400">Fees & Taxes (The Reality)</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+                        <span class="text-sm font-medium">Global Trading Fee (Buy)</span>
+                        <span class="text-gray-400">~0.10%</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg hover:border hover:border-yellow-600 transition-all">
+                        <div>
+                            <span class="text-sm font-medium block">Crypto Transfer Fee</span>
+                            <span class="text-xs text-gray-500">Binance -> Indian Exch</span>
+                        </div>
+                        <span class="text-gray-400">~$1.00 <span class="text-xs">(Network Dependent)</span></span>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+                        <span class="text-sm font-medium">Indian Trading Fee (Sell)</span>
+                        <span class="text-gray-400">~0.20%</span>
+                    </div>
+                    <div class="flex justify-between items-center border-2 border-red-700 bg-red-950 p-4 rounded-lg">
+                        <span class="text-sm font-bold text-red-300">TDS (Tax Deducted at Source)</span>
+                        <span class="font-bold text-red-300">1% of Sell Value</span>
+                    </div>
+                    <div class="flex justify-between items-center border-2 border-red-700 bg-red-950 p-4 rounded-lg hover:scale-105 transition-transform">
+                        <div>
+                            <span class="text-sm font-bold text-red-300 block">Flat Income Tax</span>
+                            <span class="text-xs text-red-400">Charged on profit only</span>
+                        </div>
+                        <span class="font-bold text-red-300">30%</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+                        <span class="text-sm font-medium">INR Bank Withdrawal Fee</span>
+                        <span class="text-gray-400">~₹10 per request</span>
+                    </div>
+                </div>
+                <p class="mt-4 text-xs text-gray-600">The biggest hurdle is the combination of 1% TDS on total sales and 30% tax on gains without the ability to offset losses against future profits.</p>
+            </div>
+        </div>
+
+        <section class="bg-gray-900 p-8 rounded-2xl border-2 border-emerald-800 shadow-2xl mb-12">
+            <h2 class="text-3xl font-extrabold mb-8 text-emerald-400 text-center">Indian Profit Calculator (2026 Rules)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <div class="space-y-5">
+                    <h3 class="text-xl font-semibold border-b border-gray-700 pb-2">Trade Inputs (₹)</h3>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Total INR Invested (Capital used to buy crypto)</label>
+                        <input type="number" id="calc-capital" value="50000" class="w-full bg-gray-800 p-4 rounded-lg text-lg font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Estimated Indian Selling Price (Total INR if sold)</label>
+                        <input type="number" id="calc-sell-price" value="52500" class="w-full bg-gray-800 p-4 rounded-lg text-lg font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <p class="text-xs text-gray-600 mt-1">Assuming a 5% spread for this example.</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <label class="block text-sm text-gray-400 mb-1">Crypto Transfer Network Cost (USD)</label>
+                        <select id="calc-transfer-usd" class="w-full bg-gray-700 p-3 rounded text-sm outline-none">
+                            <option value="1">TRON / SOLANA / POLYGON (~$1.00)</option>
+                            <option value="15">ETHEREUM (~$15.00+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 space-y-4">
+                    <h3 class="text-xl font-semibold text-center pb-2">Results Breakdown</h3>
+                    
+                    <div class="flex justify-between border-b border-gray-700 py-2">
+                        <span class="text-gray-400">Gross Profit (Gain)</span>
+                        <span id="res-gross" class="font-mono">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between py-1 text-red-400">
+                        <span>Minus: 30% Tax on Gain</span>
+                        <span id="res-tax" class="font-mono">-₹0.00</span>
+                    </div>
+                    <div class="flex justify-between py-1 text-red-400 border-b border-gray-700">
+                        <span>Minus: Total Fees (Trading/Network)</span>
+                        <span id="res-fees" class="font-mono">-₹0.00</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center bg-gray-950 p-4 rounded-lg mt-4 border border-emerald-700">
+                        <span class="text-lg font-bold text-emerald-400">Net Take-Home Profit</span>
+                        <span id="res-net" class="text-3xl font-extrabold text-emerald-400 font-mono">₹0.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center p-2 text-xs text-gray-500">
+                        <span>1% TDS Deducted (Claimable later)</span>
+                        <span id="res-tds" class="font-mono">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-700 text-xs pt-10 border-t border-gray-800">
+            ArbiTrack India is an educational demonstration. The crypto market is volatile. Do not trade money you cannot afford to lose.<br>
+            CORS Policy restricts browser-based direct fetching from WazirX/CoinDCX APIs. Indian prices are calculated estimates for UI demonstration.<br>
+            Consult a tax professional for precise liability regarding Virtual Digital Assets (VDA) in India.
+        </footer>
+
+    </div>
+
+    <script>
+        const symbols = ['BTC', 'ETH', 'USDT', 'SOL', 'MATIC'];
+        const USDRate = 87.50; // Stable estimated USD/INR rate for demonstration
+        const IndiaPremiumMultiplier = 1.035; // Simulating a typical 3.5% premium in India
+
+        // Function 1: Fetch and Display Live Market Scanner
+        async function fetchPrices() {
+            try {
+                // Free public API aggregator (Browser-friendly)
+                const url = `https://min-api.cryptocompare.com/data/pricemultifull?fsyms=${symbols.join(',')}&tsyms=USD&e=Binance`;
+                const response = await fetch(url);
+                const data = await response.json();
+                renderTable(data.RAW);
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                document.getElementById('ticker-body').innerHTML = `<tr><td colspan="5" class="p-10 text-center text-red-500">Failed to load market data. Check console.</td></tr>`;
+            }
+        }
+
+        function renderTable(rawData) {
+            const tbody = document.getElementById('ticker-body');
+            tbody.innerHTML = '';
+
+            symbols.forEach(s => {
+                const globalPriceUSD = rawData[s].USD.PRICE;
+                const globalPriceINR = globalPriceUSD * USDRate;
+                
+                // Simulating Indian Market Price (CORS restriction workaround)
+                const indiaPriceINR = globalPriceINR * IndiaPremiumMultiplier; 
+                
+                const grossSpread = ((indiaPriceINR - globalPriceINR) / globalPriceINR) * 100;
+                
+                // THE 2026 MATH: 
+                const grossGain = indiaPriceINR - globalPriceINR;
+                // Income tax is 30% on the gain (Fees aren't usually deducted from the taxable gain base in static examples to be conservative)
+                const incomeTax = grossGain > 0 ? grossGain * 0.30 : 0;
+                // TDS is 1% of total Sale Value
+                const tds = indiaPriceINR * 0.01;
+                // Trading Fees (Buy + Sell, estimate 0.3% total) + static $1 transfer fee
+                const operationalFees = (globalPriceINR * 0.001) + (indiaPriceINR * 0.002) + (1.00 * USDRate);
+                
+                // Real pocket profit
+                const netProfit = grossGain - incomeTax - operationalFees;
+                const netPercent = (netProfit / globalPriceINR) * 100;
+
+                const row = `
+                    <tr class="hover:bg-gray-900/50 transition-colors">
+                        <td class="p-4 font-extrabold text-lg">${s}/INR</td>
+                        <td class="p-4 font-mono text-gray-300">₹${globalPriceINR.toLocaleString('en-IN', {maximumFractionDigits: (s === 'USDT' ? 2 : 0)})}</td>
+                        <td class="p-4 font-mono text-gray-300">₹${indiaPriceINR.toLocaleString('en-IN', {maximumFractionDigits: (s === 'USDT' ? 2 : 0)})}</td>
+                        <td class="p-4 font-mono text-gray-500">${grossSpread.toFixed(2)}%</td>
+                        <td class="p-4 font-extrabold font-mono text-lg ${netPercent > 0 ? 'profit-pos' : 'profit-neg'}">
+                            ${netPercent.toFixed(2)}%
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Function 2: Advanced Profit Calculator Logic
+        function calculateArbitrage() {
+            // Inputs
+            const capital = parseFloat(document.getElementById('calc-capital').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('calc-sell-price').value) || 0;
+            const transferFeeUSD = parseFloat(document.getElementById('calc-transfer-usd').value) || 0;
+
+            // Fee definitions
+            const buyTradingFeeRate = 0.0010; // Binance 0.1%
+            const sellTradingFeeRate = 0.0020; // Indian exchange 0.2%
+            const USDRateInternal = 87.50; // USD/INR
+            const withdrawalFeeINR = 10;
+
+            // Math
+            const grossGain = sellPrice - capital;
+
+            if (grossGain <= 0 || capital <= 0) {
+                updateCalcUI(0, 0, 0, 0, 0);
+                return;
+            }
+
+            // Tax and TDS
+            const incomeTax = grossGain * 0.30; // 30% flat tax on gains
+            const tdsDeduction = sellPrice * 0.01; // 1% TDS on selling total
+
+            // Operational Costs
+            const buyTradingFeeINR = capital * buyTradingFeeRate;
+            const sellTradingFeeINR = sellPrice * sellTradingFeeRate;
+            const transferFeeINR = transferFeeUSD * USDRateInternal;
+            const totalFees = buyTradingFeeINR + sellTradingFeeINR + transferFeeINR + withdrawalFeeINR;
+
+            // Final Net Take-home
+            const netProfit = grossGain - incomeTax - totalFees;
+
+            updateCalcUI(grossGain, incomeTax, totalFees, netProfit, tdsDeduction);
+        }
+
+        function updateCalcUI(gross, tax, fees, net, tds) {
+            document.getElementById('res-gross').innerText = `₹${gross.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
+            document.getElementById('res-tax').innerText = `-₹${tax.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
+            document.getElementById('res-fees').innerText = `-₹${fees.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
+            document.getElementById('res-net').innerText = `₹${net.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
+            document.getElementById('res-tds').innerText = `₹${tds.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
+            
+            const netEl = document.getElementById('res-net');
+            if (net > 0) netEl.className = "text-3xl font-extrabold text-emerald-400 font-mono";
+            else netEl.className = "text-3xl font-extrabold text-red-400 font-mono";
+        }
+
+        // Initialize and Event Listeners
+        document.getElementById('calc-capital').addEventListener('input', calculateArbitrage);
+        document.getElementById('calc-sell-price').addEventListener('input', calculateArbitrage);
+        document.getElementById('calc-transfer-usd').addEventListener('change', calculateArbitrage);
+
+        setInterval(fetchPrices, 10000); // Update table every 10 seconds
+        fetchPrices();
+        calculateArbitrage(); // Run initial calc
+    </script>
+</body>
+</html>
